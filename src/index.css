@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Big Shoulders Display", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Fondo "noche de cancha": navy/carbón oscuro, nunca negro puro */
+  --color-pitch-950: #0a0e15;
+  --color-pitch-900: #0e131c;
+  --color-pitch-800: #151c28;
+  --color-pitch-700: #1e2734;
+  --color-pitch-600: #2a3646;
+  --color-pitch-500: #3c4a5e;
+
+  /* Dorado apagado — acento principal */
+  --color-gold-300: #e3cb8a;
+  --color-gold-400: #cfab5c;
+  --color-gold-500: #b8923f;
+  --color-gold-600: #96762f;
+  --color-gold-700: #785d25;
+
+  /* Verde césped apagado — acento secundario, uso moderado */
+  --color-turf-300: #a9c397;
+  --color-turf-400: #85a56e;
+  --color-turf-500: #698a54;
+  --color-turf-600: #526b41;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-pitch-950);
+  color: #e7e9ec;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--color-gold-500);
+  color: var(--color-pitch-950);
+}
+
+/* Reveal on scroll — sutil */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
